@@ -126,6 +126,20 @@ body.daf-panel-open .workspace{padding-bottom:calc(38vh + 24px)}
 }
 @media print{.daf-panel{display:none}}
 
+/* ===== En-tête compact (20/12/2026) : une seule ligne quand la place le permet ===== */
+html{scroll-padding-top:110px}
+.top-shell{container-type:inline-size}
+.header{padding:6px 18px;gap:10px}
+.brand{gap:9px}.brand-mark{font-size:21px;width:auto;height:auto;padding:0 2px 2px;line-height:1.2}.brand-name{font-size:18px}.brand-sub{font-size:8px;letter-spacing:1.6px;margin-top:1px}
+.header-actions{gap:0}.header-actions .icon-btn{width:38px;min-height:38px}.header-actions svg.icon{width:19px;height:19px}
+.folio-bar{padding:0 16px 4px}.folio-tabs button{min-height:34px;font-size:13px}.folio-tabs span{font-size:15px}.jump-btn{min-height:34px}
+@container (min-width:860px){
+ .header{max-width:none;min-height:52px}
+ .folio-bar{position:absolute;top:0;left:50%;transform:translateX(-50%);height:52px;width:min(520px,46%);max-width:none;padding:0;align-items:center}
+ .folio-tabs{border-bottom:0}.folio-tabs button{min-height:36px;border-bottom-width:2px}
+}
+@media(max-width:599px){.header{padding:4px 10px}.brand-mark{font-size:20px}.brand-name{font-size:17px}.brand-sub{font-size:7.5px}.header-actions .icon-btn{width:36px;min-height:36px}.folio-bar{padding:0 10px 3px}.folio-tabs button{min-height:32px;font-size:13px}.folio-tabs span{font-size:14px}}
+
 </style></head><body>
 <a href="#main" class="skip">Aller à la lecture</a>
 <div class="top-shell"><header class="header"><a href="#" class="brand" data-action="home" aria-label="Soucca, revenir à la lecture"><span class="brand-mark" lang="he" dir="rtl">סוכה</span><span><span class="brand-name">Soucca</span><span class="brand-sub">Lecture & étude</span></span></a><div class="header-actions"><button class="icon-btn" data-action="search" aria-label="Rechercher dans les trois folios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><button class="icon-btn" data-action="saved" aria-label="Mes passages enregistrés"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button><button class="icon-btn" id="theme-toggle" data-action="theme" aria-label="Passer en thème sombre"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="icon-btn" data-action="settings" aria-label="Réglages de lecture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--bg)"/><circle cx="16" cy="17" r="3" fill="var(--bg)"/></svg></button></div></header><nav class="folio-bar" id="folio-bar" aria-label="Choisir le folio"><div class="folio-tabs"><button data-action="folio" data-value="2a">2a <span lang="he">ב׳ א</span></button><button data-action="folio" data-value="2b">2b <span lang="he">ב׳ ב</span></button><button data-action="folio" data-value="3a">3a <span lang="he">ג׳ א</span></button></div><button class="jump-btn" data-action="jump"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.1M4 12h.1M4 19h.1"/></svg><span id="position-label">Passages</span></button></nav><div class="progress"><div id="progress-fill"></div></div></div>
