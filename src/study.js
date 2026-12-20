@@ -82,7 +82,8 @@ function mountDaf(){
  const W=Math.round(Math.max(300,Math.min(860,box)*state.scale));dafWidth=holder.clientWidth;
  root.innerHTML='';root.style.width=W+'px';
  const f=(k)=>Math.round(W*k*100)/100+'px';
- const r=dafRenderer(root,{contentWidth:W+'px',mainWidth:'46%',padding:{vertical:f(.016),horizontal:f(.026)},innerPadding:f(.007),outerPadding:f(.007),halfway:'50%',fontFamily:{main:'"Frank Ruhl Libre","Times New Roman",serif',inner:'"Noto Rashi Hebrew","Frank Ruhl Libre",serif',outer:'"Noto Rashi Hebrew","Frank Ruhl Libre",serif'},direction:'rtl',fontSize:{main:f(.0262),side:f(.0186)},lineHeight:{main:f(.0318),side:f(.0252)}});
+ const sideFont=state.rashiScript==='no'?'"Frank Ruhl Libre","Times New Roman",serif':'"Noto Rashi Hebrew","Frank Ruhl Libre",serif';
+ const r=dafRenderer(root,{contentWidth:W+'px',mainWidth:'46%',padding:{vertical:f(.016),horizontal:f(.026)},innerPadding:f(.007),outerPadding:f(.007),halfway:'50%',fontFamily:{main:'"Frank Ruhl Libre","Times New Roman",serif',inner:sideFont,outer:sideFont},direction:'rtl',fontSize:{main:f(.0262),side:f(.0186)},lineHeight:{main:f(.0318),side:f(.0252)}});
  const [main,inner,outer]=dafTexts(DATA[state.daf]);
  /* la bibliothèque ajoute son propre écouteur « resize » à chaque rendu : on le neutralise et on gère le redimensionnement nous-mêmes */
  const add=window.addEventListener;window.addEventListener=function(t,fn,o){if(t==='resize')return;return add.call(this,t,fn,o)};
@@ -97,7 +98,6 @@ function dafOpen(id,kind,index,quiet){
  const panel=$('#daf-panel');
  $('#daf-panel-title').textContent=`Soucca ${s.refLabel} · ${s.type==='MISHNA'?'Michna':'Guémara'}`;
  $('#daf-panel-body').innerHTML=`<div class="daf-sheet"><div class="hebrew main-he" lang="he" dir="rtl">${highlightHe(s.hebrew)}</div><div class="french main-fr">${s.french}</div><div class="segment-links"><a href="${link(s.ref)}" target="_blank" rel="noopener noreferrer">Sefaria ↗</a><button class="icon-btn bookmark ${saved?'saved':''}" data-action="bookmark" data-id="${s.id}" aria-label="${saved?'Retirer':'Enregistrer'} le passage ${s.refLabel}" aria-pressed="${saved}">${ICONS.bookmark}</button></div>${block('rashi','Rachi','רש״י')}${block('tosafot','Tossafot','תוספות')}${s.originalFrench?`<section class="daf-sheet-com"><h3>Explication du document initial</h3><div class="french">${s.originalFrench}</div></section>`:''}</div>`;
- applyNikud($('#daf-panel-body'));
  const wasOpen=!panel.hidden;panel.hidden=false;document.body.classList.add('daf-panel-open');if(!wasOpen&&!quiet)remountDaf();
  const pb=$('#daf-panel-body');
  requestAnimationFrame(()=>{

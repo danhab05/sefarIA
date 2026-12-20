@@ -127,3 +127,8 @@ html{scroll-padding-top:110px}
  .folio-tabs{border-bottom:0}.folio-tabs button{min-height:36px;border-bottom-width:2px}
 }
 @media(max-width:599px){.header{padding:4px 10px}.brand-mark{font-size:20px}.brand-name{font-size:17px}.brand-sub{font-size:7.5px}.header-actions .icon-btn{width:36px;min-height:36px}.folio-bar{padding:0 10px 3px}.folio-tabs button{min-height:32px;font-size:13px}.folio-tabs span{font-size:14px}}
+
+/* ===== Écriture de Rachi et Tossafot : Rachi ou lettres carrées ; le panneau d'explication est toujours en carré ===== */
+body.script-square .comment-he{font-family:var(--square)}
+.daf-panel .comment-he,.daf-panel .commentary-body .comment-he{font-family:var(--square)}
+.script-btn span{font-family:var(--square);font-size:16px}.script-btn span.rashi-sample{font-family:var(--rashi);font-weight:400}

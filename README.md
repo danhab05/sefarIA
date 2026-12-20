@@ -4,7 +4,7 @@
 
 Le lecteur couvre les folios 2a, 2b et 3a du traité Soucca. Les 40 passages regroupent 47 segments du Talmud et 77 commentaires de Rachi et Tossafot. Sur grand écran, les commentaires encadrent la Guémara. Sur téléphone, ils se déplient sous chaque passage.
 
-Deux présentations au choix, en haut de la lecture : **Étude bilingue** (hébreu, français et commentaires côte à côte) et **Page du Talmud** (le daf en hébreu seul, mis en page exactement comme l’édition de Vilna : Guémara au centre, Rachi côté reliure, Tossafot côté extérieur, qui l’entourent puis passent dessous ; toucher un passage de la Guémara, de Rachi ou de Tossafot affiche sa traduction et ses commentaires dans un panneau à droite (en bas sur téléphone), la page restant visible). Les voyelles de l’hébreu peuvent être retirées d’un bouton. Thème clair ou sombre au choix.
+Deux présentations au choix, en haut de la lecture : **Étude bilingue** (hébreu, français et commentaires côte à côte) et **Page du Talmud** (le daf en hébreu seul, mis en page exactement comme l’édition de Vilna : Guémara au centre, Rachi côté reliure, Tossafot côté extérieur, qui l’entourent puis passent dessous ; toucher un passage de la Guémara, de Rachi ou de Tossafot affiche sa traduction et ses commentaires dans un panneau à droite (en bas sur téléphone), la page restant visible). Les voyelles de l’hébreu peuvent être retirées d’un bouton, et Rachi et Tossafot affichés en écriture Rachi ou en lettres carrées ; le panneau d’explication garde toujours les voyelles et les lettres carrées. Thème clair ou sombre au choix.
 
 ## Lire le site en local
 
