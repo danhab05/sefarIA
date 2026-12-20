@@ -134,3 +134,144 @@ body.script-square .comment-he{font-family:var(--square)}
 .script-btn span{font-family:var(--square);font-size:16px}.script-btn span.rashi-sample{font-family:var(--rashi);font-weight:400}
 
 .nikud-note{font:11px system-ui,-apple-system,sans-serif;color:var(--muted);margin:14px 0 0}
+
+/* =====================================================================
+   Refonte douce (20/12/2026) : arrondis, ombres légères, filets discrets,
+   une couleur d'accent chaude. Le daf de Vilna reste intact à l'intérieur.
+   ===================================================================== */
+:root{--bg:#f4eee3;--paper:#fffcf7;--ink:#2b241e;--muted:#7d7063;--line:#ebe1d1;--rule:#dccdb6;--accent:#9a5f2c;--accent-soft:#f4e6d2;--tint:#f8f1e6;--gold:#c48a3f;
+ --r-lg:22px;--r:16px;--r-sm:11px;--pill:999px;
+ --sh-sm:0 1px 2px #5a3c1c0d,0 4px 16px #5a3c1c0d;--sh:0 2px 6px #5a3c1c0f,0 14px 40px #5a3c1c14;--sh-lg:0 10px 30px #3a240f1f,0 30px 70px #3a240f1a}
+body[data-theme=night]{--bg:#13100d;--paper:#1c1814;--ink:#efe7da;--muted:#a89b8a;--line:#2d2721;--rule:#3b332a;--accent:#e2b57b;--accent-soft:#3a2d1f;--tint:#231e19;--gold:#e2b57b;--sh-sm:0 1px 2px #0006,0 4px 16px #0004;--sh:0 2px 6px #0006,0 14px 40px #0005;--sh-lg:0 10px 30px #0008,0 30px 70px #0007}
+body[data-theme=white]{--bg:#f6f5f2;--paper:#fff;--ink:#22201d;--muted:#6f6a63;--line:#e9e6e0;--rule:#d9d4cc;--accent:#8f5628;--accent-soft:#f3e7d8;--tint:#f7f5f1}
+body{background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent)!important;outline-offset:2px!important}
+button.icon-btn{border-radius:var(--pill)}button:hover:not(:disabled){background:var(--tint)}
+
+/* En-tête translucide */
+.top-shell{background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #ffffff40}
+.brand-mark{background:var(--accent);color:var(--paper);border:0;border-radius:10px;padding:3px 8px 4px;font-size:18px}
+body[data-theme=night] .brand-mark{color:#1c1814}
+.brand-name{font-weight:400}.brand-sub{color:var(--muted)}
+.progress{background:transparent}.progress div{background:var(--accent);border-radius:2px}
+/* Onglets des folios : pastilles */
+.folio-tabs{background:var(--tint);border:1px solid var(--line);border-radius:var(--pill);padding:3px;gap:2px}
+.folio-tabs button,.folio-tabs button.active{border:0;border-radius:var(--pill)}
+.folio-tabs button.active{background:var(--paper);color:var(--accent);box-shadow:var(--sh-sm)}
+.folio-tabs span{color:inherit;opacity:.8}
+.jump-btn{border-radius:var(--pill)}
+@container (min-width:860px){.folio-tabs{border-bottom:1px solid var(--line)}}
+
+/* En-tête du daf et carte de titre */
+.masthead{border:0;box-shadow:none;padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.masthead strong{color:var(--ink)}.masthead strong span{color:var(--muted)}
+.masthead .folio-he{display:grid;place-items:center;min-width:0;width:46px;height:46px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:24px;line-height:1;padding-top:2px}
+.title-frame{border:0;border-image:none;outline:0;box-shadow:var(--sh-sm);border-radius:var(--r-lg);background:radial-gradient(120% 140% at 50% 0%,var(--accent-soft) 0%,var(--paper) 62%);padding:26px 22px 22px;margin:18px 0 16px}
+.title-frame .frame-he{color:var(--accent)}.title-frame .eyebrow{color:var(--accent);opacity:.85}
+.intro h1{letter-spacing:-.3px}
+/* Outils de lecture : pastilles */
+.view-tools{gap:8px;margin:4px 0 16px}
+.mode-switch{border:1px solid var(--line);border-radius:var(--pill);background:var(--tint);padding:3px;gap:2px}
+.mode-switch button,.mode-switch button+button{border:0;border-radius:var(--pill);min-height:34px;padding:0 15px}
+.mode-switch button.on,.mode-switch button.on:hover{background:var(--paper);color:var(--accent);box-shadow:var(--sh-sm)}
+.nikud-btn{border:1px solid var(--line);border-radius:var(--pill);background:var(--paper);min-height:40px;padding:0 14px 0 12px;box-shadow:var(--sh-sm)}
+.nikud-btn span{color:var(--accent)}
+.lang-pill{border-radius:var(--pill);background:var(--paper);border:1px solid var(--line);padding:0 12px;min-height:34px}
+.source-link{color:var(--muted)}
+
+/* Mode étude : chaque section est une carte */
+.study-section{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--sh-sm);overflow:hidden;margin-bottom:26px}
+.section-heading{background:linear-gradient(180deg,var(--tint),transparent);border-bottom:1px solid var(--line);padding:14px 22px}
+.section-number{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11px;letter-spacing:0}
+.section-heading h2{font-size:20px}.section-he{color:var(--accent)}
+.study-center{border-inline:1px solid var(--line)}
+.column-title,.study-aside>h3{color:var(--ink)}
+.study-aside>h3 span,.column-title span{color:var(--accent)}
+.study-aside>h3:after,.column-title:after{color:var(--accent);background:linear-gradient(var(--rule),var(--rule)) left center/40% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) right center/40% 1px no-repeat}
+.segment,body.layout-page .segment{border-bottom:1px solid var(--line)}
+.segment-ref{font-size:10px;color:var(--muted)}.segment-ref b{font-size:11px;color:var(--accent)}
+.bookmark{border-radius:var(--pill)!important}.bookmark.saved{color:var(--accent);background:var(--accent-soft)}
+.text-label{background:var(--accent-soft);color:var(--accent);border:0;border-radius:8px;padding:0 9px 2px;font-size:.82em;vertical-align:.12em}
+.main-fr,body.layout-page .main-fr{color:var(--ink)}
+.source-comment{border-bottom:1px solid var(--line)}
+.comment-he strong,.comment-he b{color:var(--ink)}
+.comment-source,.segment-links a,.segment-links button{color:var(--muted)}
+.inline-commentary{border:1px solid var(--line);border-radius:var(--r);background:var(--tint);padding:0 14px;margin-top:18px}
+.inline-commentary summary{color:var(--accent)}
+.inline-commentary+.inline-commentary{margin-top:10px}
+.commentary-body{border:0;background:transparent;padding:4px 2px 14px}
+/* Colonne vide (pas de Tossafot ou de Rachi) : la place revient au texte */
+.study-columns:has(.tos-col>.absence){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+.study-columns:has(.tos-col>.absence) .tos-col{display:none}
+.study-columns:has(.tos-col>.absence) .study-center{grid-column:1;border-inline-start:0;border-inline-end:1px solid var(--line)}
+.study-columns:has(.tos-col>.absence) .rashi-col{grid-column:2}
+body.amud-b .study-columns:has(.tos-col>.absence) .study-center{grid-column:2;border-inline-end:0;border-inline-start:1px solid var(--line)}
+body.amud-b .study-columns:has(.tos-col>.absence) .rashi-col{grid-column:1}
+body.amud-b .study-columns:has(.tos-col>.absence){grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)}
+
+/* Schémas, synthèse, lexique */
+.study-figure{background:var(--paper);border-top:1px solid var(--line)}
+.study-figure+.study-figure,.resource-view>.study-figure{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);overflow:hidden}
+.study-figure h3,.study-figure h4{color:var(--ink)}.study-figure figcaption>span{color:var(--accent)}
+.study-figure svg{stroke:var(--accent)}.principle-he{color:var(--accent)}
+.principle-grid>div{border:1px solid var(--line);border-radius:var(--r);background:var(--tint)}
+.palace{border-radius:var(--r-sm);overflow:hidden;border-color:var(--accent)}.palace .chamber{border-color:var(--accent)}
+.study-summary{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);overflow:hidden;background:var(--paper);margin-bottom:26px}
+.summary-heading{background:radial-gradient(120% 160% at 50% 0%,var(--accent-soft),var(--paper) 70%);border-bottom:1px solid var(--line)}
+.summary-heading .eyebrow{color:var(--accent)}
+.study-summary thead th{background:var(--tint);border-bottom:1px solid var(--line);color:var(--muted);font-family:system-ui,-apple-system,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.study-summary th,.study-summary td{border-right:1px solid var(--line)}
+.study-summary tbody tr+tr{border-top:1px solid var(--line)}
+.study-summary tbody tr:nth-child(even){background:color-mix(in srgb,var(--tint) 60%,transparent)}
+.study-summary th>a{color:var(--accent)}
+.ruling{display:inline-block;border-radius:var(--pill);padding:0 10px;font-size:.92em}
+.ruling.negative{background:#f6e1dc;color:#9a3b2c}.ruling.positive{background:#e3efdf;color:#3f6b3b}
+body[data-theme=night] .ruling.negative{background:#3a1f1a;color:#f0a091}body[data-theme=night] .ruling.positive{background:#1f3020;color:#a8c89a}
+.legacy-halakhah{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm)}
+#glossary-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.glossary-card,.glossary-card:last-child{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm);padding:18px 20px}
+.glossary-card .hebrew{color:var(--accent);font-size:26px}
+.glossary-card h3{color:var(--ink)}
+.field{border:1px solid var(--line);border-radius:var(--pill);background:var(--paper);box-shadow:var(--sh-sm);padding:13px 20px}
+.field:focus{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));outline:0}
+.resource-card{border-radius:var(--r);border:1px solid var(--line)}
+.resource-panel h2{color:var(--ink)}
+
+/* Pied de lecture et navigation du bas : pastille flottante */
+.reading-footer button{border:1px solid var(--line);border-radius:var(--pill);background:var(--paper);box-shadow:var(--sh-sm);padding:9px 16px}
+.bottom-nav{background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border:1px solid var(--line);box-shadow:var(--sh-lg)}
+.bottom-nav button{border-radius:var(--pill)}
+.bottom-nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.bottom-nav button.active:before{display:none}
+@media(min-width:800px){.bottom-nav{border-radius:var(--pill);padding:5px;bottom:16px}}
+@media(max-width:799px){.bottom-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;padding:5px}.bottom-nav button{border-radius:16px}}
+.toast{border-radius:var(--pill);box-shadow:var(--sh)}
+
+/* Fenêtres (réglages, recherche…) */
+dialog{border:1px solid var(--line);border-radius:26px 26px 0 0;box-shadow:var(--sh-lg)}
+@media(min-width:800px){dialog{border-radius:26px}}
+dialog::backdrop{background:#2a1c0f55;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet-head{border-bottom:1px solid var(--line);padding:14px 16px 12px 22px}
+.sheet-head h2{font-family:Georgia,serif;font-weight:400;font-size:20px}
+.choice-row button,.size-row button{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper)}
+.choice-row button.selected{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);font-weight:650}
+.setting{border-bottom:1px solid var(--line)}.setting h3{font-family:system-ui,-apple-system,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.sheet-tabs{border-radius:var(--pill);border:1px solid var(--line)}.sheet-tabs button{border-radius:var(--pill)}
+.search-item{border-radius:var(--r-sm);border-bottom:1px solid var(--line);padding:14px 12px}
+.jump-grid button{border-radius:var(--r-sm)}.jump-grid button.current{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* Page du Talmud : le daf posé sur une feuille arrondie */
+.daf{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);background:var(--paper);padding:18px 6px 26px}
+.daf-hint{font-size:12.5px}
+.daf-seg.on,.daf-c.on{background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:4px}
+.daf-seg:hover,.daf-c:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:4px}
+.daf-panel{background:var(--paper);border-top:1px solid var(--line);box-shadow:var(--sh-lg);border-radius:24px 24px 0 0}
+.daf-panel-head{border-bottom:1px solid var(--line)}
+.daf-panel-head h2{font-family:Georgia,serif;font-weight:400;font-size:17px;color:var(--ink)}
+.daf-panel-head:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--rule)}
+.daf-panel{position:fixed}.daf-panel-head{position:relative}
+.daf-sheet-com>h3{border-bottom:1px solid var(--line);color:var(--ink)}.daf-sheet-com>h3 span{color:var(--accent)}
+.daf-sheet .segment-links{border-bottom:1px solid var(--line)}
+.daf-sheet-item.focus{background:var(--accent-soft);box-shadow:-10px 0 0 var(--accent-soft),10px 0 0 var(--accent-soft);border-radius:4px}
+@media(min-width:900px){.daf-panel{border-radius:0;border-top:0;border-left:1px solid var(--line)}.daf-panel-head:before{display:none}}
