@@ -1,8 +1,10 @@
-/* A study sheet inspired by the supplied Shofar reference. */
-:root{--bg:#eee8dc;--paper:#fffcf4;--ink:#392a20;--muted:#7b6857;--line:#cbbb9e;--accent:#704728;--tint:#eee2cb;--gold:#a87c3c;--shadow:0 10px 45px #40280015}
+/* Page d'étude dans l'esprit d'un daf de l'édition de Vilna : encre noire, papier, filets fins. */
+@font-face{font-family:"Frank Ruhl Libre";src:url(__FONT_FRANK__) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Noto Rashi Hebrew";src:url(__FONT_RASHI__) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--bg:#f1efe8;--paper:#fdfcf8;--ink:#1b1a18;--muted:#625e56;--line:#c9c4b8;--rule:#1b1a18;--accent:#1b1a18;--tint:#f0ede5;--gold:#8b6a37;--shadow:0 10px 45px #0000000f;--square:"Frank Ruhl Libre","Noto Serif Hebrew","David Libre","Times New Roman",serif;--rashi:"Noto Rashi Hebrew","Frank Ruhl Libre","Times New Roman",serif}
 body{font-family:Georgia,"Times New Roman",serif}
-body[data-theme=night]{--bg:#211d18;--paper:#2a241e;--ink:#f1e6d5;--muted:#c3b096;--line:#60503e;--accent:#dbb888;--tint:#3b3024;--gold:#d3ad77}
-body[data-theme=white]{--bg:#f5f3ee;--paper:#fff;--ink:#30261e;--muted:#74695f;--line:#cec4b7;--tint:#f2ede4;--accent:#704728}
+body[data-theme=night]{--bg:#0e0d0b;--paper:#171613;--ink:#ece7db;--muted:#a59f92;--line:#3b3831;--rule:#8f897c;--accent:#ece7db;--tint:#23211d;--gold:#d3b37b;color-scheme:dark}
+body[data-theme=white]{--bg:#fff;--paper:#fff;--ink:#141414;--muted:#5d5d5d;--line:#d0d0d0;--rule:#141414;--tint:#f3f3f3;--accent:#141414}
 .header,.folio-bar,.bottom-nav,.sheet-head,.sheet-tabs,.choice-row,.field,.segment-meta,.segment-links,.commentary-caption,.comment-source,.source-caption,.end-note,.source-link,.eyebrow,.reading-footer,.lang-pill,.figure-note,.section-number{font-family:system-ui,-apple-system,sans-serif}
 .header{max-width:1280px;padding:10px 26px}.brand-mark{border-radius:0;border-width:0 0 2px;font-size:27px;width:48px}.brand-name{font-size:23px}.brand-sub{font-size:9px;letter-spacing:2px}.top-shell{background:var(--paper)}
 .folio-bar{max-width:560px;padding-bottom:8px}.folio-tabs{background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding:0;gap:0}.folio-tabs button{border-radius:0;font-weight:500;border-bottom:2px solid transparent;min-height:42px}.folio-tabs button.active{box-shadow:none;border-color:var(--accent);background:var(--tint)}.jump-btn{border:0;border-radius:0;font-size:11px}.folio-tabs span{font-size:18px}
@@ -24,3 +26,47 @@ body.layout-linear .study-columns{display:block;max-width:760px;margin:auto}body
 
 .legacy-halakhah{border:1px solid var(--line);background:var(--paper);margin-top:24px}.legacy-halakhah>summary{cursor:pointer;padding:18px 20px;color:var(--accent);font-size:18px}.legacy-body{padding:20px;border-top:1px solid var(--line)}.legacy-body h2{font-size:22px}.legacy-body .resource-card{padding:16px}.legacy-body .resource-card>div>div{display:block}.legacy-body .resource-card>div>div>span{display:block;font-size:12px;margin-bottom:5px}.legacy-body .resource-card p{font-size:15px}
 @media(max-width:370px){.conditions-grid{grid-template-columns:1fr;gap:20px}.conditions-grid>div:nth-child(even){border-left:0;padding-left:0}.conditions-grid>div+div{border-top:1px dotted var(--line);padding-top:18px}.conditions-grid svg{max-width:220px}}
+
+/* ===== Style Vilna (20/12/2026) : page de Talmud imprimée, noir sur papier ===== */
+.hebrew{font-family:var(--square)}
+.top-shell{background:var(--paper);border-bottom:1px solid var(--rule)}
+.brand-mark{font-family:var(--square);font-weight:700;color:var(--ink);border-color:var(--rule)}
+.brand-name{letter-spacing:.3px}
+.folio-tabs{border-color:var(--rule)}.folio-tabs button{font-family:var(--square);font-weight:400}.folio-tabs button.active{background:transparent;border-color:var(--ink);font-weight:700}.folio-tabs span{font-family:var(--square);color:var(--ink)}
+/* En-tête du daf : « סוכה פרק ראשון סוכה » et le numéro du folio */
+.masthead{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);box-shadow:0 3px 0 -2px var(--rule);padding:8px 4px;color:var(--ink);align-items:baseline}
+.masthead strong{flex:1;text-align:center;font-family:var(--square);font-weight:700;font-size:30px;letter-spacing:1px;word-spacing:6px}.masthead strong span{font-weight:400;font-size:.78em;margin:0 14px}
+.masthead .folio-he{font-family:var(--square);font-weight:700;font-size:34px;line-height:1;min-width:64px}.masthead .mast-fr{font-size:13px;color:var(--muted);min-width:64px}
+.masthead .folio-he{text-align:left}.masthead .mast-fr{text-align:right}body.amud-b .masthead{flex-direction:row-reverse}body.amud-b .masthead .folio-he{text-align:right}body.amud-b .masthead .mast-fr{text-align:left}
+/* Cadre orné du titre, comme le cartouche « סוכה » de la première page */
+.title-frame{background:var(--paper);border:9px solid transparent;border-image:repeating-linear-gradient(45deg,var(--ink) 0 1.1px,transparent 1.1px 4.5px) 9;outline:1px solid var(--rule);outline-offset:3px;box-shadow:inset 0 0 0 1px var(--rule);margin:22px 4px 16px;padding:18px 18px 16px}
+.title-frame .eyebrow{color:var(--muted)}.title-frame .frame-he{display:block;font-family:var(--square);font-weight:700;font-size:44px;line-height:1.1;margin:0 0 6px}.intro h1{font-size:28px}
+.eyebrow{color:var(--muted)}.lang-pill,.source-link{color:var(--ink)}
+/* Sections : filets noirs, pas d'aplat de couleur */
+.study-section{background:var(--paper);border:0;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}
+.section-heading{background:transparent;border-bottom:1px solid var(--rule);padding:10px 6px}.section-heading h2{font-size:19px}.section-he{font-family:var(--square);font-weight:700;color:var(--ink);font-size:23px}.section-number{color:var(--muted)}
+.study-center{border-inline:1px solid var(--rule)}
+/* Titres des colonnes : רש״י / תוספות avec un fleuron */
+.column-title,.study-aside>h3{border-bottom:0;color:var(--ink);padding-bottom:4px;margin-bottom:4px}.study-aside>h3 span,.column-title span{font-family:var(--square);font-weight:700}
+.study-aside>h3:after,.column-title:after{content:"\25C6";display:block;margin:8px auto 0;width:110px;font-size:8px;line-height:9px;color:var(--ink);background:linear-gradient(var(--rule),var(--rule)) left center/42% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) right center/42% 1px no-repeat}
+.commentary-caption{color:var(--muted)}
+/* Guémara au centre : lettres carrées, texte justifié, mot d'attaque en gras */
+.main-he,body.layout-page .main-he{background:transparent;border:0;padding:0;text-align:justify;text-align-last:right;line-height:1.9}
+.text-label{background:transparent;color:var(--ink);font-weight:700;font-size:1.05em;padding:0;margin-left:10px;border-bottom:1px solid var(--rule)}
+.segment,body.layout-page .segment{border-bottom:1px solid var(--line)}.segment-ref b{color:var(--ink)}
+/* Rachi et Tossafot : écriture Rachi, début du commentaire en carré gras */
+.comment-he,.commentary-body .comment-he{font-family:var(--rashi);text-align:justify;text-align-last:right}
+.comment-he strong,.comment-he b{font-family:var(--square);font-weight:700}
+.source-comment{border-bottom:1px solid var(--line)}
+.commentary-body{background:transparent;border-left:0;border-right:2px solid var(--rule);padding:12px 14px}
+.inline-commentary{border-top:1px solid var(--rule)}.inline-commentary summary{color:var(--ink)}.inline-commentary summary [lang=he]{font-family:var(--square);font-weight:700}
+/* Pages « b » : Rachi passe à gauche et Tossafot à droite, comme dans le livre */
+body.amud-b .tos-col{grid-column:3}body.amud-b .rashi-col{grid-column:1}
+/* Schémas, synthèse, navigation : monochrome */
+.study-figure{background:var(--paper);border-top:1px solid var(--rule)}.study-figure h3,.study-figure h4,.principle-he,.resource-panel h2{color:var(--ink)}.principle-he{font-family:var(--square);font-weight:700}.principle-grid>div{border-color:var(--rule)}
+.study-summary{border:0;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}.summary-heading{background:transparent;border-bottom:1px solid var(--rule)}.study-summary thead th{background:transparent;border-bottom:1px solid var(--rule)}.study-summary tbody tr:nth-child(even){background:var(--tint)}
+.bottom-nav{border-color:var(--rule)}.bottom-nav button.active{background:transparent;color:var(--ink);font-weight:700}.bottom-nav button.active:before{background:var(--ink)}
+.resource-card svg{background:var(--paper)}.word-key{border-radius:0}
+body[data-theme=night] .study-figure svg .sun{fill:var(--bg)}
+@media(min-width:1100px){.main-fr,body.layout-page .main-fr,.comment-fr{text-align:justify;hyphens:auto}}
+@media(max-width:599px){.masthead strong{font-size:21px;word-spacing:2px}.masthead strong span{margin:0 6px}.masthead .folio-he{font-size:26px;min-width:40px}.masthead .mast-fr{display:none}.title-frame .frame-he{font-size:34px}.intro h1{font-size:24px}.title-frame{margin:16px 4px 12px}}

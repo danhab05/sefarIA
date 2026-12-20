@@ -1,4 +1,5 @@
 """Build the self-contained study reader from its tracked source files."""
+import base64
 import json
 from pathlib import Path
 
@@ -26,6 +27,8 @@ replacements = {
     'JS': (SRC / 'app.js').read_text(),
     'STUDY': (SRC / 'study.js').read_text(),
     'DIAGRAMS': '',
+    'FONT_FRANK': 'data:font/woff2;base64,' + base64.b64encode((SRC / 'fonts/frank-ruhl-libre-hebrew.woff2').read_bytes()).decode(),
+    'FONT_RASHI': 'data:font/woff2;base64,' + base64.b64encode((SRC / 'fonts/noto-rashi-hebrew-hebrew.woff2').read_bytes()).decode(),
     'HALAKHA': json.dumps((SRC / 'halakha.html').read_text(), ensure_ascii=False)
 }
 for key, value in replacements.items():
