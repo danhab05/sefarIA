@@ -1,6 +1,6 @@
 # Soucca · Étude bilingue
 
-[Ouvrir le site](https://soucca-lecture-mobile.danhabib011.chatgpt.site)
+[Ouvrir le site](https://sefaria.danhabib.dev)
 
 Le lecteur couvre les folios 2a, 2b et 3a du traité Soucca. Les 40 passages regroupent 47 segments du Talmud et 77 commentaires de Rachi et Tossafot. Sur grand écran, les commentaires encadrent la Guémara. Sur téléphone, ils se déplient sous chaque passage.
 
@@ -16,7 +16,7 @@ Modifier les fichiers de `src/`, puis exécuter la commande suivante à la racin
 python3 -X utf8 build.py
 ```
 
-Le script vérifie que chaque commentaire a une explication française et régénère `dist/index.html`. Enregistrer les sources modifiées et la page générée dans le même commit. Le dossier `dist/` peut être servi par un hébergeur statique. La mise en ligne du site actuel est indépendante de ce dépôt.
+Le script vérifie que chaque commentaire a une explication française et régénère `dist/index.html`. Enregistrer les sources modifiées et la page générée dans le même commit. Le site est servi par Coolify (nginx, voir `Dockerfile`) : chaque push sur `main` le redéploie sur https://sefaria.danhabib.dev.
 
 | Fichier dans `src/` | Contenu |
 | --- | --- |
