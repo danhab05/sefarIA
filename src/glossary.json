@@ -1,0 +1,82 @@
+[
+  {
+    "heb": "מַתְנִי׳ (מַתְנִיתִין)",
+    "trans": "Matnitin",
+    "def": "Notre Mishna (enseignement des Tannaïm codifié par Rabbi Yehouda HaNassi)."
+  },
+  {
+    "heb": "אַמָּה (עֶשְׂרִים אַמָּה)",
+    "trans": "Amah (20 Amot)",
+    "def": "Coudée (= 6 palmes, env. 48 cm). 20 coudées = env. 9,60 mètres."
+  },
+  {
+    "heb": "טֶפַח (עֲשָׂרָה טְפָחִים)",
+    "trans": "Tefa'h (10 Tefa'him)",
+    "def": "Palme / largeur de 4 pouces (env. 8 cm). 10 palmes = env. 80 cm."
+  },
+  {
+    "heb": "מָבוֹי",
+    "trans": "Mavoï",
+    "def": "Impasse desservant plusieurs cours et ouverte sur le domaine public (lois de Chabbat)."
+  },
+  {
+    "heb": "תַּקַּנְתָּא",
+    "trans": "Takanta",
+    "def": "Remède pratique, réparation halakhique (« qu'il abaisse la poutre »)."
+  },
+  {
+    "heb": "דִּנְפִישִׁי מִילָּתַהּ",
+    "trans": "De-nefishi milatah",
+    "def": "« Ses règles sont nombreuses » (4 cas différents réunis dans la Mishna)."
+  },
+  {
+    "heb": "מְנָא הָנֵי מִילֵּי",
+    "trans": "Mena hanei milei",
+    "def": "« D'où savons-nous ces paroles ? » (Recherche de la source dans la Torah)."
+  },
+  {
+    "heb": "שָׁלְטָא בַּהּ עֵינָא",
+    "trans": "Shalta bah eina",
+    "def": "« L'œil y domine » : le regard perçoit naturellement le Sekhakh (Rabba)."
+  },
+  {
+    "heb": "דַּל",
+    "trans": "Dal",
+    "def": "« Retire / enlève par la pensée » (argument de Rabbi Zeïra sur Ashterot Karnayim)."
+  },
+  {
+    "heb": "דִּירַת קֶבַע / דִּירַת עֲרַאי",
+    "trans": "Dirat Keva / Araï",
+    "def": "Demeure fixe et permanente vs demeure temporaire et précaire (Rava)."
+  },
+  {
+    "heb": "שְׁמַע מִינַּהּ תַּרְתֵּי",
+    "trans": "Shema minah tartei",
+    "def": "« Déduis-en deux choses » (deux enseignements tirés d'un même mot biblique)."
+  },
+  {
+    "heb": "מֶשְׁכָּא",
+    "trans": "Meshkha",
+    "def": "Dimension d'étendue au sol (longueur × largeur de la Soucca)."
+  },
+  {
+    "heb": "קִיטוֹנִיּוֹת",
+    "trans": "Kitoniyot",
+    "def": "Petits compartiments, loges ou alcôves intérieures (Soucca de la Reine Hélène)."
+  },
+  {
+    "heb": "רֹאשׁוֹ וְרוּבּוֹ וְשׁוּלְחָנוֹ",
+    "trans": "Rocho, roubo ve-shoulhano",
+    "def": "Sa tête, la majeure partie de son corps et sa table (= carré minimal de 7×7 palmes)."
+  },
+  {
+    "heb": "אַפּוּמָּא דִּמְטוּלְּתָא",
+    "trans": "Apouma di-metoulta",
+    "def": "À l'embouchure / au seuil d'entrée de la Soucca."
+  },
+  {
+    "heb": "חַסּוֹרֵי מִיחַסְּרָא",
+    "trans": "'Hassorei mi'hassera",
+    "def": "« Le texte de la Mishna comporte une ellipse » et doit être complété pour être compris."
+  }
+]
