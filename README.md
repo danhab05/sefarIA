@@ -4,7 +4,7 @@
 
 Le lecteur couvre les folios 2a, 2b et 3a du traité Soucca. Les 40 passages regroupent 47 segments du Talmud et 77 commentaires de Rachi et Tossafot. Sur grand écran, les commentaires encadrent la Guémara. Sur téléphone, ils se déplient sous chaque passage.
 
-Deux présentations au choix, en haut de la lecture : **Étude bilingue** (hébreu, français et commentaires côte à côte) et **Page du Talmud** (le daf en hébreu seul, comme l’édition imprimée ; toucher un passage de la Guémara, de Rachi ou de Tossafot ouvre sa traduction et ses commentaires). Les voyelles de l’hébreu peuvent être retirées d’un bouton. Thème clair ou sombre au choix.
+Deux présentations au choix, en haut de la lecture : **Étude bilingue** (hébreu, français et commentaires côte à côte) et **Page du Talmud** (le daf en hébreu seul, mis en page exactement comme l’édition de Vilna : Guémara au centre, Rachi côté reliure, Tossafot côté extérieur, qui l’entourent puis passent dessous ; toucher un passage de la Guémara, de Rachi ou de Tossafot ouvre sa traduction et ses commentaires). Les voyelles de l’hébreu peuvent être retirées d’un bouton. Thème clair ou sombre au choix.
 
 ## Lire le site en local
 
@@ -33,6 +33,6 @@ Le script vérifie que chaque commentaire a une explication française et régé
 
 Les textes hébreux et araméens proviennent de Sefaria pour [Soucca 2a](https://www.sefaria.org/Sukkah.2a), [2b](https://www.sefaria.org/Sukkah.2b) et [3a](https://www.sefaria.org/Sukkah.3a). Le Talmud suit la *William Davidson Edition — Vocalized Aramaic*, sous [licence CC BY-NC](https://creativecommons.org/licenses/by-nc/4.0/). Les commentaires hébreux de Rachi et de Tossafot suivent l’édition de Vilna, indiquée comme appartenant au domaine public par Sefaria.
 
-Polices hébraïques intégrées à la page (licence [SIL Open Font License](https://openfontlicense.org)) : [Frank Ruhl Libre](https://fonts.google.com/specimen/Frank+Ruhl+Libre) pour la Guémara (lettres carrées) et [Noto Rashi Hebrew](https://fonts.google.com/specimen/Noto+Rashi+Hebrew) pour Rachi et Tossafot (écriture Rachi). La mise en page s'inspire d'un daf de l'édition de Vilna.
+Polices hébraïques intégrées à la page (licence [SIL Open Font License](https://openfontlicense.org)) : [Frank Ruhl Libre](https://fonts.google.com/specimen/Frank+Ruhl+Libre) pour la Guémara (lettres carrées) et [Noto Rashi Hebrew](https://fonts.google.com/specimen/Noto+Rashi+Hebrew) pour Rachi et Tossafot (écriture Rachi). La présentation « Page du Talmud » reproduit la mise en page de l'édition de Vilna avec la bibliothèque [daf-renderer](https://github.com/GT-Jewish-DH/daf-renderer) (licence MIT, copie dans `src/vendor/`).
 
 La traduction pédagogique de la Guémara et les notes proviennent du document d’étude initial, adapté au découpage de Sefaria. Les explications françaises de Rachi et de Tossafot condensent certains développements. Cette édition indépendante conserve le texte hébreu complet des commentaires et renvoie à leurs références. Les schémas ne sont pas à l’échelle.

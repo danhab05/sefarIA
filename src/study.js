@@ -59,12 +59,35 @@ function originalHalakha(){return `<details class="legacy-halakhah"><summary>Rep
 
 /* Mode « Page du Talmud » : le daf comme dans le livre, hébreu seul ; toucher un passage ouvre sa traduction. */
 let dafSel=null;
-function dafPage(d){
+/* Mise en page exacte du daf de Vilna : bibliothèque daf-renderer (MIT, src/vendor).
+   Guémara au centre, Rachi côté reliure (inner), Tossafot côté extérieur (outer) ; les commentaires
+   entourent la Guémara puis la débordent dessous, comme sur la page imprimée. */
+function dafPage(){return `<div class="daf"><p class="daf-hint">Touchez un passage de la Guémara, de Rachi ou de Tossafot pour lire sa traduction et ses commentaires.</p><div class="daf-scroll"><div class="daf-page" id="daf-page" lang="he" dir="rtl"></div></div></div>`}
+function dafTexts(d){
  const on=(id)=>dafSel&&dafSel.id===id;
+ const strip=(h)=>state.nikud==='no'?h.replace(NIKUD,''):h;
  let prev=null;
- const gemara=d.segments.map(s=>{const tag=s.type==='MISHNA'&&prev!=='MISHNA'?`<b class="daf-tag">מתני׳</b>`:'';prev=s.type;return `${tag}<span class="daf-seg${on(s.id)?' on':''}" id="seg-${s.id}" data-id="${s.id}" role="button" tabindex="0" data-action="daf-open" aria-label="Soucca ${s.refLabel} : voir la traduction">${highlightHe(s.hebrew)}</span> `}).join('');
- const col=(type)=>{const rows=d.segments.flatMap(s=>s.sources[type].map((r,i)=>({s,r,i})));return `<aside class="daf-col daf-${type}" lang="he" dir="rtl"><h3>${type==='rashi'?'רש״י':'תוספות'}</h3>${rows.length?rows.map(({s,r,i})=>`<span class="daf-c${on(s.id)?' on':''}" data-action="daf-open" data-id="${s.id}" data-kind="${type}" data-i="${i}" role="button" tabindex="0" aria-label="${type==='rashi'?'Rachi':'Tossafot'} sur ${s.refLabel} : voir l’explication">${commentaryHebrew(r)}</span> `).join(''):'<p class="absence" dir="ltr" lang="fr">Pas de commentaire sur ce folio.</p>'}</aside>`};
- return `<div class="daf"><p class="daf-hint">Touchez un passage de la Guémara, de Rachi ou de Tossafot pour lire sa traduction et ses commentaires.</p><div class="daf-grid">${col('tosafot')}<div class="daf-gemara" lang="he" dir="rtl">${gemara}</div>${col('rashi')}</div></div>`;
+ const main=d.segments.map((s,n)=>{let he=highlightHe(s.hebrew);let tag='';
+  if(d===DATA['2a']&&n===0)he=he.replace(/^\s*<big><strong>([^<]+)<\/strong><\/big>\s*/,'<span class="daf-open">$1</span><br>');
+  else if(s.type==='MISHNA'&&prev!=='MISHNA')tag='<b class="daf-tag">מתני׳ </b>';
+  prev=s.type;
+  return `${tag}<span class="daf-seg${on(s.id)?' on':''}" id="seg-${s.id}" data-id="${s.id}" role="button" tabindex="0" data-action="daf-open" aria-label="Soucca ${s.refLabel} : voir la traduction">${he}</span> `}).join('');
+ const side=(type)=>d.segments.flatMap(s=>s.sources[type].map((r,i)=>`<span class="daf-c${on(s.id)?' on':''}" data-action="daf-open" data-id="${s.id}" data-kind="${type}" data-i="${i}" role="button" tabindex="0" aria-label="${type==='rashi'?'Rachi':'Tossafot'} sur ${s.refLabel} : voir l’explication">${commentaryHebrew(r)}</span> `)).join('');
+ return [strip(main),strip(side('rashi')),strip(side('tosafot'))];
+}
+let dafWidth=0;
+function mountDaf(){
+ const root=$('#daf-page');if(!root||typeof dafRenderer!=='function')return;
+ const holder=root.parentElement,cs=getComputedStyle(holder);const box=holder.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const W=Math.round(Math.max(300,Math.min(860,box)*state.scale));dafWidth=holder.clientWidth;
+ root.innerHTML='';root.style.width=W+'px';
+ const f=(k)=>Math.round(W*k*100)/100+'px';
+ const r=dafRenderer(root,{contentWidth:W+'px',mainWidth:'46%',padding:{vertical:f(.016),horizontal:f(.026)},innerPadding:f(.007),outerPadding:f(.007),halfway:'50%',fontFamily:{main:'"Frank Ruhl Libre","Times New Roman",serif',inner:'"Noto Rashi Hebrew","Frank Ruhl Libre",serif',outer:'"Noto Rashi Hebrew","Frank Ruhl Libre",serif'},direction:'rtl',fontSize:{main:f(.0262),side:f(.0186)},lineHeight:{main:f(.0318),side:f(.0252)}});
+ const [main,inner,outer]=dafTexts(DATA[state.daf]);
+ /* la bibliothèque ajoute son propre écouteur « resize » à chaque rendu : on le neutralise et on gère le redimensionnement nous-mêmes */
+ const add=window.addEventListener;window.addEventListener=function(t,fn,o){if(t==='resize')return;return add.call(this,t,fn,o)};
+ const log=console.log;console.log=()=>{};
+ try{r.render(main,inner,outer,state.daf.endsWith('b')?'b':'a')}finally{window.addEventListener=add;console.log=log}
 }
 function dafOpen(id,kind,index){
  const s=byId[id];if(!s)return;dafSel={id};

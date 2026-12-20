@@ -33,6 +33,8 @@ replacements = {
 }
 for key, value in replacements.items():
     template = template.replace('__' + key + '__', value)
+# Bibliothèque daf-renderer (MIT) insérée en dernier pour qu'aucun remplacement ne la touche
+template = template.replace('__DAFRENDERER__', (SRC / 'vendor/daf-renderer.min.js').read_text().replace('</script', '<\\/script'))
 assert '__STUDY__' not in template
 (ROOT / 'dist').mkdir(exist_ok=True)
 (ROOT / 'dist/index.html').write_text(template)
