@@ -33,6 +33,8 @@ Le script vérifie que chaque commentaire a une explication française et régé
 
 Les textes hébreux et araméens proviennent de Sefaria pour [Soucca 2a](https://www.sefaria.org/Sukkah.2a), [2b](https://www.sefaria.org/Sukkah.2b) et [3a](https://www.sefaria.org/Sukkah.3a). Le Talmud suit la *William Davidson Edition — Vocalized Aramaic*, sous [licence CC BY-NC](https://creativecommons.org/licenses/by-nc/4.0/). Les commentaires hébreux de Rachi et de Tossafot suivent l’édition de Vilna, indiquée comme appartenant au domaine public par Sefaria.
 
+Les voyelles de Rachi et de Tossafot n’existent pas dans l’édition de Sefaria : elles sont ajoutées automatiquement par le [Nakdan de Dicta](https://nakdan.dicta.org.il) (script `tools/vocaliser.py`, résultat dans `src/nikud-commentaires.json`, à relancer après l’ajout d’un folio) et peuvent contenir des erreurs.
+
 Polices hébraïques intégrées à la page (licence [SIL Open Font License](https://openfontlicense.org)) : [Frank Ruhl Libre](https://fonts.google.com/specimen/Frank+Ruhl+Libre) pour la Guémara (lettres carrées) et [Noto Rashi Hebrew](https://fonts.google.com/specimen/Noto+Rashi+Hebrew) pour Rachi et Tossafot (écriture Rachi). La présentation « Page du Talmud » reproduit la mise en page de l'édition de Vilna avec la bibliothèque [daf-renderer](https://github.com/GT-Jewish-DH/daf-renderer) (licence MIT, copie dans `src/vendor/`).
 
 La traduction pédagogique de la Guémara et les notes proviennent du document d’étude initial, adapté au découpage de Sefaria. Les explications françaises de Rachi et de Tossafot condensent certains développements. Cette édition indépendante conserve le texte hébreu complet des commentaires et renvoie à leurs références. Les schémas ne sont pas à l’échelle.

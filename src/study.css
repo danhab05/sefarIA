@@ -132,3 +132,5 @@ html{scroll-padding-top:110px}
 body.script-square .comment-he{font-family:var(--square)}
 .daf-panel .comment-he,.daf-panel .commentary-body .comment-he{font-family:var(--square)}
 .script-btn span{font-family:var(--square);font-size:16px}.script-btn span.rashi-sample{font-family:var(--rashi);font-weight:400}
+
+.nikud-note{font:11px system-ui,-apple-system,sans-serif;color:var(--muted);margin:14px 0 0}

@@ -7,14 +7,21 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 data = json.loads((SRC / 'data.json').read_text())
 translations = json.loads((SRC / 'commentary-fr.json').read_text())
+nikud_path = SRC / 'nikud-commentaires.json'  # voyelles de Rachi et Tossafot (tools/vocaliser.py)
+nikud = json.loads(nikud_path.read_text()) if nikud_path.exists() else {}
 refs = []
 for page in data.values():
     for segment in page['segments']:
         for rows in segment['sources'].values():
             for row in rows:
                 row['fr'] = translations[row['ref']]
+                if row['ref'] in nikud:
+                    row['heNikud'] = nikud[row['ref']]
                 refs.append(row['ref'])
 assert set(refs) == set(translations), 'Every commentary must have a French explanation'
+missing = [r for r in refs if r not in nikud]
+if missing:
+    print(f'Attention : {len(missing)} commentaires sans voyelles, lancer python3 -X utf8 tools/vocaliser.py')
 icons = json.loads((SRC / 'icons.json').read_text())
 template = (SRC / 'ui.html').read_text()
 for key, value in icons.items():
