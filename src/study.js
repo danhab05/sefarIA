@@ -56,3 +56,22 @@ function synthesis(daf){return `<section class="study-summary"><div class="summa
 
 const ORIGINAL_HALAKHA=__HALAKHA__;
 function originalHalakha(){return `<details class="legacy-halakhah"><summary>Repères halakhiques du document initial</summary><div class="legacy-body"><p class="help-note">Synthèse conservée du document fourni. Les conversions en centimètres sont indicatives et varient selon la mesure retenue.</p>${ORIGINAL_HALAKHA}</div></details>`}
+
+/* Mode « Page du Talmud » : le daf comme dans le livre, hébreu seul ; toucher un passage ouvre sa traduction. */
+let dafSel=null;
+function dafPage(d){
+ const on=(id)=>dafSel&&dafSel.id===id;
+ let prev=null;
+ const gemara=d.segments.map(s=>{const tag=s.type==='MISHNA'&&prev!=='MISHNA'?`<b class="daf-tag">מתני׳</b>`:'';prev=s.type;return `${tag}<span class="daf-seg${on(s.id)?' on':''}" id="seg-${s.id}" data-id="${s.id}" role="button" tabindex="0" data-action="daf-open" aria-label="Soucca ${s.refLabel} : voir la traduction">${highlightHe(s.hebrew)}</span> `}).join('');
+ const col=(type)=>{const rows=d.segments.flatMap(s=>s.sources[type].map((r,i)=>({s,r,i})));return `<aside class="daf-col daf-${type}" lang="he" dir="rtl"><h3>${type==='rashi'?'רש״י':'תוספות'}</h3>${rows.length?rows.map(({s,r,i})=>`<span class="daf-c${on(s.id)?' on':''}" data-action="daf-open" data-id="${s.id}" data-kind="${type}" data-i="${i}" role="button" tabindex="0" aria-label="${type==='rashi'?'Rachi':'Tossafot'} sur ${s.refLabel} : voir l’explication">${commentaryHebrew(r)}</span> `).join(''):'<p class="absence" dir="ltr" lang="fr">Pas de commentaire sur ce folio.</p>'}</aside>`};
+ return `<div class="daf"><p class="daf-hint">Touchez un passage de la Guémara, de Rachi ou de Tossafot pour lire sa traduction et ses commentaires.</p><div class="daf-grid">${col('tosafot')}<div class="daf-gemara" lang="he" dir="rtl">${gemara}</div>${col('rashi')}</div></div>`;
+}
+function dafOpen(id,kind,index){
+ const s=byId[id];if(!s)return;dafSel={id};
+ $$('.daf-seg.on,.daf-c.on').forEach(el=>el.classList.remove('on'));$$(`[data-action="daf-open"][data-id="${id}"]`).forEach(el=>el.classList.add('on'));
+ const saved=state.saved.includes(s.id);
+ const block=(type,label,he)=>s.sources[type].length?`<section class="daf-sheet-com"><h3>${label} <span lang="he" dir="rtl">${he}</span></h3>${s.sources[type].map((r,i)=>`<div id="dc-${type}-${i}" class="daf-sheet-item${kind===type&&String(i)===String(index)?' focus':''}">${sourceComment(r)}</div>`).join('')}</section>`:'';
+ openSheet(`Soucca ${s.refLabel} · ${s.type==='MISHNA'?'Michna':'Guémara'}`,`<div class="daf-sheet"><div class="hebrew main-he" lang="he" dir="rtl">${highlightHe(s.hebrew)}</div><div class="french main-fr">${s.french}</div><div class="segment-links"><a href="${link(s.ref)}" target="_blank" rel="noopener noreferrer">Sefaria ↗</a><button class="icon-btn bookmark ${saved?'saved':''}" data-action="bookmark" data-id="${s.id}" aria-label="${saved?'Retirer':'Enregistrer'} le passage ${s.refLabel}" aria-pressed="${saved}">${ICONS.bookmark}</button></div>${block('rashi','Rachi','רש״י')}${block('tosafot','Tossafot','תוספות')}${s.originalFrench?`<section class="daf-sheet-com"><h3>Explication du document initial</h3><div class="french">${s.originalFrench}</div></section>`:''}</div>`);
+ applyNikud($('#sheet-body'));
+ if(kind){const el=$(`#dc-${kind}-${index}`);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+}

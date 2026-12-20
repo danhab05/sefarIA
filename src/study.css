@@ -70,3 +70,33 @@ body.amud-b .tos-col{grid-column:3}body.amud-b .rashi-col{grid-column:1}
 body[data-theme=night] .study-figure svg .sun{fill:var(--bg)}
 @media(min-width:1100px){.main-fr,body.layout-page .main-fr,.comment-fr{text-align:justify;hyphens:auto}}
 @media(max-width:599px){.masthead strong{font-size:21px;word-spacing:2px}.masthead strong span{margin:0 6px}.masthead .folio-he{font-size:26px;min-width:40px}.masthead .mast-fr{display:none}.title-frame .frame-he{font-size:34px}.intro h1{font-size:24px}.title-frame{margin:16px 4px 12px}}
+
+/* ===== Outils de lecture : présentation et voyelles ===== */
+.view-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 14px;font-family:system-ui,-apple-system,sans-serif}
+.mode-switch{display:inline-flex;border:1px solid var(--rule)}.mode-switch button{min-height:38px;padding:0 14px;font-size:13px;border-radius:0}.mode-switch button+button{border-left:1px solid var(--rule)}.mode-switch button.on{background:var(--ink);color:var(--paper)}.mode-switch button.on:hover{background:var(--ink)}
+.nikud-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;font-size:13px;border:1px solid var(--line);border-radius:0}.nikud-btn span{font-family:var(--square);font-size:20px;font-weight:700;line-height:1}
+/* ===== Mode « Page du Talmud » ===== */
+body.layout-daf .title-frame,body.layout-daf .lang-pill{display:none}
+.daf{background:var(--paper);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 22px}
+.daf-hint{text-align:center;font:12px system-ui,-apple-system,sans-serif;color:var(--muted);margin:0 16px 14px}
+.daf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.daf-gemara{grid-column:2;grid-row:1;padding:0 22px;border-inline:1px solid var(--rule);font-family:var(--square);font-size:calc(23px * var(--scale));line-height:1.75;text-align:justify;text-align-last:right}
+.daf-gemara big{font-size:1.25em}.daf-tag{font-weight:700;margin-left:6px}
+.daf-col{padding:0 16px;font-family:var(--rashi);font-size:calc(15.5px * var(--scale));line-height:1.65;text-align:justify;text-align-last:right}
+.daf-tosafot{grid-column:1;grid-row:1}.daf-rashi{grid-column:3;grid-row:1}body.amud-b .daf-tosafot{grid-column:3}body.amud-b .daf-rashi{grid-column:1}
+.daf-col h3{font-family:var(--square);font-weight:700;font-size:20px;text-align:center;margin:0 0 10px;text-align-last:center}
+.daf-col h3:after{content:"\25C6";display:block;margin:6px auto 0;width:96px;font-size:7px;line-height:8px;background:linear-gradient(var(--rule),var(--rule)) left center/40% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) right center/40% 1px no-repeat}
+.daf-c strong,.daf-c b{font-family:var(--square);font-weight:700}
+.daf-seg,.daf-c{cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .15s}
+.daf-seg:hover,.daf-c:hover{background:var(--tint)}
+.daf-seg.on,.daf-c.on{background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.daf-seg:focus-visible,.daf-c:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.daf-col .absence{font-family:Georgia,serif}
+/* Panneau ouvert depuis la page */
+.daf-sheet .main-he{font-size:calc(24px * var(--scale));margin-bottom:14px}.daf-sheet .main-fr{font-size:calc(17px * var(--scale));line-height:1.75}
+.daf-sheet .segment-links{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:4px}
+.daf-sheet-com{margin-top:18px}.daf-sheet-com>h3{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:0 0 12px}.daf-sheet-com>h3 span{font-family:var(--square);font-weight:700;font-size:20px}
+.daf-sheet-item{scroll-margin-top:8px}.daf-sheet-item.focus{background:color-mix(in srgb,var(--gold) 14%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--gold) 14%,transparent),10px 0 0 color-mix(in srgb,var(--gold) 14%,transparent)}
+.daf-sheet .comment-he{font-size:calc(19px * var(--scale))!important}.daf-sheet .comment-fr{font-size:calc(15.5px * var(--scale))!important}
+@media(max-width:899px){.daf-grid{grid-template-columns:minmax(0,1fr)}.daf-gemara{grid-column:1;grid-row:1;border:0;border-bottom:1px solid var(--rule);padding:0 16px 18px;font-size:calc(22px * var(--scale))}.daf-rashi,body.amud-b .daf-rashi{grid-column:1;grid-row:2;padding:16px 16px 0}.daf-tosafot,body.amud-b .daf-tosafot{grid-column:1;grid-row:3;padding:18px 16px 0;border-top:1px solid var(--line);margin-top:16px}}
+@media print{body.layout-daf .daf-grid{grid-template-columns:1fr 1.6fr 1fr}body.layout-daf .daf-hint,.view-tools{display:none}}
