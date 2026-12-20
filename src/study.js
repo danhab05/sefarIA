@@ -89,12 +89,25 @@ function mountDaf(){
  const log=console.log;console.log=()=>{};
  try{r.render(main,inner,outer,state.daf.endsWith('b')?'b':'a')}finally{window.addEventListener=add;console.log=log}
 }
-function dafOpen(id,kind,index){
+function dafOpen(id,kind,index,quiet){
  const s=byId[id];if(!s)return;dafSel={id};
  $$('.daf-seg.on,.daf-c.on').forEach(el=>el.classList.remove('on'));$$(`[data-action="daf-open"][data-id="${id}"]`).forEach(el=>el.classList.add('on'));
  const saved=state.saved.includes(s.id);
  const block=(type,label,he)=>s.sources[type].length?`<section class="daf-sheet-com"><h3>${label} <span lang="he" dir="rtl">${he}</span></h3>${s.sources[type].map((r,i)=>`<div id="dc-${type}-${i}" class="daf-sheet-item${kind===type&&String(i)===String(index)?' focus':''}">${sourceComment(r)}</div>`).join('')}</section>`:'';
- openSheet(`Soucca ${s.refLabel} · ${s.type==='MISHNA'?'Michna':'Guémara'}`,`<div class="daf-sheet"><div class="hebrew main-he" lang="he" dir="rtl">${highlightHe(s.hebrew)}</div><div class="french main-fr">${s.french}</div><div class="segment-links"><a href="${link(s.ref)}" target="_blank" rel="noopener noreferrer">Sefaria ↗</a><button class="icon-btn bookmark ${saved?'saved':''}" data-action="bookmark" data-id="${s.id}" aria-label="${saved?'Retirer':'Enregistrer'} le passage ${s.refLabel}" aria-pressed="${saved}">${ICONS.bookmark}</button></div>${block('rashi','Rachi','רש״י')}${block('tosafot','Tossafot','תוספות')}${s.originalFrench?`<section class="daf-sheet-com"><h3>Explication du document initial</h3><div class="french">${s.originalFrench}</div></section>`:''}</div>`);
- applyNikud($('#sheet-body'));
- if(kind){const el=$(`#dc-${kind}-${index}`);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+ const panel=$('#daf-panel');
+ $('#daf-panel-title').textContent=`Soucca ${s.refLabel} · ${s.type==='MISHNA'?'Michna':'Guémara'}`;
+ $('#daf-panel-body').innerHTML=`<div class="daf-sheet"><div class="hebrew main-he" lang="he" dir="rtl">${highlightHe(s.hebrew)}</div><div class="french main-fr">${s.french}</div><div class="segment-links"><a href="${link(s.ref)}" target="_blank" rel="noopener noreferrer">Sefaria ↗</a><button class="icon-btn bookmark ${saved?'saved':''}" data-action="bookmark" data-id="${s.id}" aria-label="${saved?'Retirer':'Enregistrer'} le passage ${s.refLabel}" aria-pressed="${saved}">${ICONS.bookmark}</button></div>${block('rashi','Rachi','רש״י')}${block('tosafot','Tossafot','תוספות')}${s.originalFrench?`<section class="daf-sheet-com"><h3>Explication du document initial</h3><div class="french">${s.originalFrench}</div></section>`:''}</div>`;
+ applyNikud($('#daf-panel-body'));
+ const wasOpen=!panel.hidden;panel.hidden=false;document.body.classList.add('daf-panel-open');
+ const pb=$('#daf-panel-body');
+ requestAnimationFrame(()=>{
+  const el=kind?$(`#dc-${kind}-${index}`):null;pb.scrollTop=el?el.offsetTop-pb.offsetTop:0;
+  if(quiet)return;
+  /* si le passage touché passe sous le panneau, on remonte la page juste ce qu'il faut */
+  const target=document.querySelector(kind?`.daf-c[data-id="${id}"][data-kind="${kind}"][data-i="${index}"]`:`#seg-${id}`);
+  if(target){const r=target.getClientRects()[0]||target.getBoundingClientRect(),limit=panel.getBoundingClientRect().top-16,top=$('.top-shell').getBoundingClientRect().bottom+12;if(r.bottom>limit||r.top<top)window.scrollBy({top:r.top-top-24,behavior:wasOpen?'smooth':'instant'})}
+  if(!wasOpen)$('#daf-panel-close').focus({preventScroll:true});
+ });
 }
+
+function closeDafPanel(){const panel=$('#daf-panel');if(!panel||panel.hidden)return;panel.hidden=true;document.body.classList.remove('daf-panel-open');$('#daf-panel-body').innerHTML='';const back=dafSel&&document.getElementById('seg-'+dafSel.id);if(back&&document.activeElement&&panel.contains(document.activeElement))back.focus({preventScroll:true})}
